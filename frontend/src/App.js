@@ -4,33 +4,41 @@ import Sales from "./pages/sales";
 import SalesHistory from "./pages/saleshistory";
 
 function App() {
+  return (
+    <div>
 
-    return (
+      <nav className="navbar navbar-dark bg-dark">
+        <div className="container">
+          <span className="navbar-brand">
+            Zuva Fuel Station Management System
+          </span>
+        </div>
+      </nav>
 
-        <div>
+      <div className="container mt-4">
 
-            <h1>
-                Fuel Station
-                Management System
-            </h1>
+        <Dashboard />
 
-            <Dashboard />
+        <div className="row mt-4">
 
-            <hr />
-
+          <div className="col-md-6">
             <StockManagement />
+          </div>
 
-            <hr />
-
+          <div className="col-md-6">
             <Sales />
-
-            <hr />
-
-            <SalesHistory />
+          </div>
 
         </div>
 
-    );
+        <div className="mt-4">
+          <SalesHistory />
+        </div>
+
+      </div>
+
+    </div>
+  );
 }
 
 export default App;
