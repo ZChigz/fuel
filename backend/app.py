@@ -1,6 +1,7 @@
 from flask import Flask
 from flask_cors import CORS
-from routes.stock import stock_bp
+from backend.routes.stock import stock_bp
+from routes.sales import sales_bp
 
 from models import db
 
@@ -22,6 +23,7 @@ with app.app_context():
     db.create_all()
 
 app.register_blueprint(stock_bp)
+app.register_blueprint(sales_bp)
 
 
 
