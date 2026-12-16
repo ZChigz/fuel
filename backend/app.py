@@ -1,8 +1,9 @@
 from flask import Flask
 from flask_cors import CORS
-from backend.routes.stock import stock_bp
+from routes.stock import stock_bp
 from routes.sales import sales_bp
 from routes.dashboard import dashboard_bp
+import os
 
 from models import db
 
@@ -10,9 +11,10 @@ app = Flask(__name__)
 
 CORS(app)
 
-app.config[
-    "SQLALCHEMY_DATABASE_URI"
-] = "postgresql://postgres:1234@localhost:5432/fuel_management"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
+    "DATABASE_URL",
+    "postgresql://postgres:1234@localhost:5432/fuel_management"
+)
 
 app.config[
     "SQLALCHEMY_TRACK_MODIFICATIONS"
@@ -37,4 +39,8 @@ def home():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+    host="0.0.0.0",
+    port=5000,
+    debug=True
+)

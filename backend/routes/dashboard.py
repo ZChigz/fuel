@@ -42,7 +42,7 @@ def dashboard():
                     stock.quantity
                 }
             )
-        return jsonify({
+    return jsonify({
 
         "total_stock":
         total_stock,
