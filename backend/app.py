@@ -1,0 +1,32 @@
+from flask import Flask
+from flask_cors import CORS
+
+from models import db
+
+app = Flask(__name__)
+
+CORS(app)
+
+app.config[
+    "SQLALCHEMY_DATABASE_URI"
+] = "postgresql://postgres:1234@localhost:5432/fuel_management"
+
+app.config[
+    "SQLALCHEMY_TRACK_MODIFICATIONS"
+] = False
+
+db.init_app(app)
+
+with app.app_context():
+    db.create_all()
+
+
+@app.route("/")
+def home():
+    return {
+        "message": "Fuel Management API Running"
+    }
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
